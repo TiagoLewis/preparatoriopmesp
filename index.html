@@ -104,9 +104,10 @@ h1 .g,h2 .g{font-weight:800}
 /* ---------- HERO (estilo PMERJ) ---------- */
 .hero{position:relative;height:calc(100svh - 46px);min-height:640px;max-height:1000px;overflow:hidden;background:#05060a;isolation:isolate}
 .hero-bg{position:absolute;inset:0;z-index:0}
-.hero-bg picture,.hero-bg>picture img{width:100%;height:100%;display:block}
-.hero-bg>picture img{object-fit:cover;object-position:100% 0%}
-.hero-bg:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(40vw 80% at 0% 40%,rgba(225,32,45,.16),transparent 70%),radial-gradient(40vw 80% at 100% 40%,rgba(40,95,255,.18),transparent 70%),linear-gradient(180deg,rgba(0,0,0,0) 34%,rgba(5,6,10,.5) 55%,rgba(5,6,10,.92) 76%,#05060a 100%),linear-gradient(90deg,rgba(0,0,0,.6) 0%,transparent 34%,transparent 70%,rgba(0,0,0,.45) 100%)}
+.hero-bg>picture{position:absolute;top:0;left:50%;height:100%;aspect-ratio:1792/1132;transform:translateX(-50%);display:block;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 20%,#000 80%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 20%,#000 80%,transparent 100%)}
+.hero-bg>picture img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 0%}
+@media (min-width:901px){.pm-logo{display:none}}
+.hero-bg:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(40vw 80% at 0% 40%,rgba(225,32,45,.16),transparent 70%),radial-gradient(40vw 80% at 100% 40%,rgba(40,95,255,.18),transparent 70%),linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(5,6,10,.55) 50%,rgba(5,6,10,.93) 68%,#05060a 88%),linear-gradient(90deg,rgba(0,0,0,.55) 0%,transparent 28%,transparent 72%,rgba(0,0,0,.55) 100%)}
 .pm-logo{position:absolute;left:0;top:0;width:110px;height:auto;opacity:0;z-index:1;filter:drop-shadow(0 10px 22px rgba(0,0,0,.65)) drop-shadow(0 0 18px rgba(58,116,255,.3));transition:opacity .6s}
 .pm-logo.on{opacity:1;animation:logoBob 5s ease-in-out infinite}
 @keyframes logoBob{50%{translate:0 -10px}}
@@ -604,6 +605,7 @@ details p{padding:0 22px 20px;color:var(--pmut);font-size:15px}
 @media (max-width:900px){
   .hero{height:auto;min-height:0;max-height:none}
   .hero-bg{position:relative}
+  .hero-bg>picture{position:relative;left:auto;transform:none;height:auto;width:100%;aspect-ratio:auto;-webkit-mask-image:none;mask-image:none}
   .hero-bg>picture img{height:auto;aspect-ratio:1/1;object-position:50% 20%}
   .hero-bg:after{background:radial-gradient(60vw 60% at 0% 40%,rgba(40,95,255,.18),transparent 70%),radial-gradient(60vw 60% at 100% 40%,rgba(225,32,45,.18),transparent 70%),linear-gradient(180deg,transparent 42%,rgba(5,6,10,.75) 72%,#05060a 97%)}
   .pm-logo{width:58px}
@@ -703,7 +705,7 @@ details p{padding:0 22px 20px;color:var(--pmut);font-size:15px}
   <div class="hero-bg" id="heroImg">
     <picture>
       <source media="(max-width:900px)" srcset="img/hero-mobile.webp">
-      <img src="img/hero-desktop.webp" srcset="img/hero-1280.webp 1280w, img/hero-desktop.webp 1920w" sizes="100vw" alt="Prof. Ismael Souto, preparatório para Soldado da PMESP" width="1920" height="849" fetchpriority="high">
+      <img src="img/hero-desktop.webp" srcset="img/hero-1280.webp 1280w, img/hero-desktop.webp 1920w" sizes="100vw" alt="Prof. Ismael Souto, preparatório para Soldado da PMESP" width="1920" height="1213" fetchpriority="high">
     </picture>
     <img class="pm-logo" id="pmLogo" src="img/brasao-pmesp.webp" alt="" width="313" height="263" decoding="async">
   </div>
@@ -1263,11 +1265,11 @@ const onScroll=()=>{
 addEventListener("scroll",()=>{ if(!ticking){ticking=true;requestAnimationFrame(onScroll)} },{passive:true});
 addEventListener("resize",onScroll); onScroll();
 
-/* brasão PMESP flutuando sobre o ombro (coordenadas na foto original 2560x1132) */
+/* brasão PMESP flutuando sobre o ombro (coordenadas na foto original 2560x1132; desktop = recorte x768..2560) */
 const placeLogo=()=>{
   const box=$("#heroImg"), photo=box.querySelector("picture img"), logo=$("#pmLogo");
   const mob=matchMedia("(max-width:900px)").matches;
-  const W=mob?600:2560, H=mob?618:1132, k=mob?600/1100:1, x0=mob?1180:0;
+  const W=mob?600:1792, H=mob?618:1132, k=mob?600/1100:1, x0=mob?1180:768;
   const bw=photo.clientWidth, bh=photo.clientHeight;
   const cs=getComputedStyle(photo).objectPosition.split(" ").map(v=>parseFloat(v)/100);
   const sc=Math.max(bw/W,bh/H), ox=(bw-W*sc)*cs[0], oy=(bh-H*sc)*cs[1];
