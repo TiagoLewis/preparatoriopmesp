@@ -168,6 +168,13 @@ h1 .g,h2 .g{font-weight:800}
 .ed-photo .cap small{display:block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:6px}
 .ed-photo .cap b{display:block;font-size:clamp(20px,2.4vw,30px);line-height:1.1;letter-spacing:-.02em;color:#fff}
 @media (max-width:600px){.ed-photo{aspect-ratio:4/3}.ed-photo img{object-position:62% 30%}.ed-photo::after{background:linear-gradient(0deg,rgba(5,6,10,.92) 0%,rgba(5,6,10,.4) 50%,transparent 75%)}}
+.ed-photos{display:grid;grid-template-columns:1.65fr 1fr;gap:14px;margin-bottom:56px}
+.ed-photos .ed-photo{margin:0;aspect-ratio:auto;height:clamp(240px,28vw,380px)}
+.ed-photo.alt::after{background:linear-gradient(0deg,rgba(5,6,10,.6),transparent 45%)}
+.ed-photo.alt img{object-position:50% 30%}
+.ed-photo .otag{position:absolute;left:14px;bottom:14px;z-index:1;background:rgba(5,6,10,.78);backdrop-filter:blur(6px);color:#fff;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;padding:6px 12px;border-radius:999px;display:inline-flex;gap:7px;align-items:center}
+.ed-photo .otag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red2)}
+@media (max-width:760px){.ed-photos{grid-template-columns:1fr;margin-bottom:40px}.ed-photos .ed-photo{height:auto;aspect-ratio:4/3}}
 .ophoto{position:relative;border-radius:20px;overflow:hidden;margin-top:14px;aspect-ratio:16/10;border:1px solid var(--pline);box-shadow:0 30px 60px -34px rgba(13,16,32,.5)}
 .ophoto img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .ophoto span{position:absolute;left:14px;bottom:14px;background:rgba(5,6,10,.78);backdrop-filter:blur(6px);color:#fff;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;padding:6px 12px;border-radius:999px;display:inline-flex;gap:7px;align-items:center}
@@ -758,6 +765,10 @@ details p{padding:0 22px 20px;color:var(--pmut);font-size:15px}
 <!-- ================= EDITAL ================= -->
 <section class="edital pad" id="edital">
   <div class="wrap">
+    <div class="ed-photos">
+      <figure class="ed-photo rv"><img src="https://institutosouto.com.br/wp-content/webp-express/webp-images/uploads/2026/05/Policia-Militar-de-Sao-Paulo-publica-edital-para-contratacao-de-27-mil-soldados.jpg.webp" alt="Soldados da Polícia Militar de São Paulo prestando continência" width="800" height="533" loading="lazy" decoding="async"><figcaption class="cap"><small>// Soldado PM · Vunesp</small><b>2.000 vagas para vestir a farda da PMESP</b></figcaption></figure>
+      <figure class="ed-photo alt rv d1"><img src="https://institutosouto.com.br/wp-content/webp-express/webp-images/uploads/2026/01/IntensivaoPPMG-1-768x768.png.webp" alt="Policiais militares de São Paulo em formação e em operação" width="768" height="768" loading="lazy" decoding="async"><span class="otag">POLÍCIA MILITAR · SÃO PAULO</span></figure>
+    </div>
     <div class="ed-head">
       <div>
         <span class="eyebrow rv">// edital publicado</span>
@@ -768,7 +779,6 @@ details p{padding:0 22px 20px;color:var(--pmut);font-size:15px}
         <div class="hot"><strong id="cdProva">--</strong><small>dias até a prova</small></div>
       </div>
     </div>
-    <figure class="ed-photo rv"><img src="https://institutosouto.com.br/wp-content/webp-express/webp-images/uploads/2026/05/Policia-Militar-de-Sao-Paulo-publica-edital-para-contratacao-de-27-mil-soldados.jpg.webp" alt="Soldados da Polícia Militar de São Paulo prestando continência" width="800" height="533" loading="lazy" decoding="async"><figcaption class="cap"><small>// Soldado PM · Vunesp</small><b>2.000 vagas para vestir a farda da PMESP</b></figcaption></figure>
     <div class="ed-grid">
       <div class="ed-i rv"><span class="icn"><svg><use href="#i-shield"/></svg></span><div><small>Cargo</small><b>Aluno-Soldado PM</b><em>Quadro de Praças</em></div></div>
       <div class="ed-i hot rv d1"><span class="icn"><svg><use href="#i-users"/></svg></span><div><small>Vagas</small><b>2.000 vagas</b><em>homens e mulheres</em></div></div>
@@ -921,7 +931,6 @@ details p{padding:0 22px 20px;color:var(--pmut);font-size:15px}
       <span class="eyebrow rv">// edital publicado</span>
       <h2 class="rv d1">Uma das maiores polícias do Brasil <b class="g">está contratando</b></h2>
       <p class="lead rv d2" style="margin:18px 0 10px">A Polícia Militar do Estado de São Paulo publicou edital com <b style="color:var(--pink)">2.000 vagas para Aluno-Soldado PM</b>, banca Vunesp e prova em 28/02/2027. Até a prova são poucas semanas: quem começar agora sai na frente.</p>
-      <div class="ophoto rv"><img src="https://institutosouto.com.br/wp-content/webp-express/webp-images/uploads/2026/01/IntensivaoPPMG-1-768x768.png.webp" alt="Policiais militares de São Paulo em formação e em operação" width="768" height="768" loading="lazy" decoding="async"><span>POLÍCIA MILITAR · SÃO PAULO</span></div>
       <div class="ocard rv"><span class="icn"><svg><use href="#i-shield"/></svg></span><div><small>Cargo</small><h3>Aluno-Soldado PM</h3><p>Nível médio, para homens e mulheres de 17 a 30 anos, com lotação em todo o Estado de São Paulo.</p></div></div>
       <div class="ocard rv d1"><span class="icn"><svg><use href="#i-pen"/></svg></span><div><small>Banca</small><h3>Fundação Vunesp</h3><p>Prova em 28/02/2027, com 60 questões objetivas + redação. Quem começa agora chega na prova um nível acima.</p></div></div>
       <div class="salary rv d2">
