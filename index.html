@@ -1034,9 +1034,9 @@ details p{padding:0 22px 20px;color:var(--pmut);font-size:15px}
       <div class="ptotal"><span>Valor total</span><s>R$ 1.466,00</s></div>
       <p class="pbnote">São <b>11 recursos</b> para você chegar na prova pronto, por um valor único.</p>
       <div class="pfrom">De <s>R$ 1.466</s> por apenas</div>
-      <div class="pval"><sup>R$</sup>397</div>
-      <div class="psub">à vista no PIX ou cartão</div>
-      <div class="psub2">ou parcelado em <b style="color:#fff">até 12x</b> no cartão</div>
+      <div class="pval"><sup>R$</sup>247</div>
+      <div class="psub">à vista no PIX</div>
+      <div class="psub2">ou <b style="color:#fff">R$ 297</b> no cartão, em até 12x</div>
       <p class="pcomp">Menos que <b>uma única mensalidade</b> de cursinho presencial, com tudo focado na PMESP.</p>
       <ul class="plist">
         <li><svg><use href="#i-check"/></svg>Acesso completo ao Preparatório PMESP</li>
@@ -1134,7 +1134,7 @@ details p{padding:0 22px 20px;color:var(--pmut);font-size:15px}
     <h2 class="rv d1">Pronto para conquistar <b class="g">sua farda na PMESP?</b></h2>
     <p class="lead rv d2" style="margin:0 auto 32px">Comece hoje sua rotina de estudos com o Preparatório PMESP e chegue na prova de 28/02/2027 à frente da concorrência.</p>
     <div class="cta-row rv d3">
-      <a class="btn" href="#preco"><span class="ic"><svg><use href="#i-shield"/></svg></span>Quero minha vaga por R$ 397</a>
+      <a class="btn" href="#preco"><span class="ic"><svg><use href="#i-shield"/></svg></span>Quero minha vaga por R$ 247</a>
       <a class="btn wa js-wa" href="#"><span class="ic"><svg><use href="#i-wa"/></svg></span>Falar no WhatsApp</a>
     </div>
     <p class="note rv">Caso tenha qualquer dúvida, nossa equipe estará à disposição para ajudar.</p>
@@ -1156,8 +1156,8 @@ details p{padding:0 22px 20px;color:var(--pmut);font-size:15px}
 </footer>
 
 <div class="sticky" id="sticky">
-  <span class="si"><b>Oferta especial · Preparatório PMESP</b>De R$ 1.466 por R$ 397</span>
-  <a class="btn" href="#preco"><span class="ic"><svg><use href="#i-shield"/></svg></span>Quero minha vaga · R$ 397</a>
+  <span class="si"><b>Oferta especial · Preparatório PMESP</b>De R$ 1.466 por R$ 247 no PIX</span>
+  <a class="btn" href="#preco"><span class="ic"><svg><use href="#i-shield"/></svg></span>Quero minha vaga · R$ 247</a>
 </div>
 <div id="toasts"></div>
 
@@ -1166,7 +1166,7 @@ document.documentElement.style.scrollBehavior='smooth';
 /* ===== CONFIG ===== */
 const WHATS = "5521966416464"; // WhatsApp do suporte do Instituto Souto
 const WA_MSG = "Olá! Vim da página do Preparatório PMESP e gostaria de adquirir o curso.";
-const CHECKOUT = ""; // cole aqui o link do checkout Hubla da PMESP (vazio = botão vai para o WhatsApp)
+const CHECKOUT = "https://pay.hubla.com.br/72jU4ZfqBOg2BBoeTj0g"; // checkout Hubla da PMESP
 
 const APROVADOS_PM = ["Frame-1437253672-1-1-1","Frame-1437253672-1-1-1-1","Frame-1437253672-1-1-2","Frame-1437253672-1-1-3","Frame-1437253672-1-1-4","Frame-1437253672-1-1-5","Frame-1437253672-1-1-6"]
   .map(n=>`https://institutosouto.com.br/wp-content/uploads/2026/03/${n}.webp`);
@@ -1203,7 +1203,7 @@ const TOASTS = [
   ["R$","Salário inicial de <b>R$ 5.482,51</b>"],
   ["✓","<b>Acesso imediato</b> à plataforma"],
   ["7","<b>Garantia de 7 dias</b> sem enrolação"],
-  ["%","Oferta especial: de R$ 1.466 por <b>R$ 397</b>"],
+  ["%","Oferta especial: <b>R$ 247 no PIX</b> ou R$ 297 no cartão"],
   ["!","<b>Saiu o edital!</b> Inscrições até 07/01"]
 ];
 
@@ -1311,7 +1311,7 @@ addEventListener("resize",placeLogo); setTimeout(placeLogo,300);
 
 /* Meta Pixel: eventos de clique */
 const px=(ev)=>{ try{ if(window.fbq) fbq('track',ev); }catch(e){} };
-$$('a[href*="pay.hub.la"]').forEach(a=>a.addEventListener('click',()=>px('InitiateCheckout')));
+$$('a[href*="pay.hub.la"],a[href*="pay.hubla.com.br"]').forEach(a=>a.addEventListener('click',()=>px('InitiateCheckout')));
 $$('.js-wa').forEach(a=>a.addEventListener('click',()=>px('Contact')));
 
 /* ===== DEPOIMENTOS EM VIDEO (hospedados no site oficial do Instituto Souto) ===== */
@@ -1374,14 +1374,14 @@ setTimeout(()=>{showToast();setInterval(showToast,9000)},4000);
   function bad(v){return !v||/^teste/i.test(v)}
   function fix(a){
     if(!a||!a.href)return;
-    try{var u=new URL(a.href);if(!/(^|\.)hub\.la$/.test(u.hostname))return;
+    try{var u=new URL(a.href);if(!/(^|\.)(hub\.la|hubla\.com\.br)$/.test(u.hostname))return;
       for(var k in p)u.searchParams.set(k,p[k]);
       u.searchParams.forEach(function(v,k){if(/^utm_/i.test(k)&&bad(v)&&!p[k])u.searchParams.delete(k)});
       for(var d in DEF){if(bad(u.searchParams.get(d)))u.searchParams.set(d,DEF[d])}
       if(a.href!==u.toString())a.href=u.toString();
     }catch(e){}
   }
-  function all(){document.querySelectorAll('a[href*="hub.la"]').forEach(fix)}
+  function all(){document.querySelectorAll('a[href*="hub.la"],a[href*="hubla.com.br"]').forEach(fix)}
   ['pointerdown','click','auxclick','contextmenu','focusin'].forEach(function(ev){
     document.addEventListener(ev,function(e){fix(e.target.closest&&e.target.closest('a[href]'))},true);
   });
